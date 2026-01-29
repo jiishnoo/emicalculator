@@ -1,0 +1,41 @@
+<div class="d-flex justify-content-center align-items-center vh-100"
+     style="background: linear-gradient(135deg, #4e73df, #1cc88a);">
+
+  <div class="card p-4 shadow-lg"
+       style="width:100%; max-width:420px; border-radius:15px;">
+
+    <h3 class="text-center fw-bold mb-3">💰 EMI Calculator</h3>
+
+    <div class="mb-3">
+      <label class="form-label fw-semibold">Loan Amount</label>
+      <input type="number" class="form-control form-control-lg"
+             [(ngModel)]="loanAmount" placeholder="Enter amount">
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label fw-semibold">Interest Rate (%)</label>
+      <input type="number" class="form-control form-control-lg"
+             [(ngModel)]="interestRate" placeholder="Annual interest rate">
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label fw-semibold">Tenure (Months)</label>
+      <input type="number" class="form-control form-control-lg"
+             [(ngModel)]="tenure" placeholder="Loan duration">
+    </div>
+
+    <button class="btn w-100 text-white fw-semibold"
+            style="background: linear-gradient(45deg,#4e73df,#1cc88a); border:none;"
+            (click)="calculateEMI()">
+      Calculate EMI
+    </button>
+
+    <div class="mt-4 p-3 text-center rounded"
+         style="background:#f8f9fc;"
+         *ngIf="emi">
+      <h6 class="mb-1 text-muted">Monthly EMI</h6>
+      <h2 class="fw-bold text-success">₹ {{ emi }}</h2>
+    </div>
+
+  </div>
+</div>
